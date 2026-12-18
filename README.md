@@ -15,7 +15,7 @@ A team discussion mode and Team tab on top of the built-in **Agent Teams** of [D
 - **Team view tab**: a new `团队` conversation view next to `对话`; unopened mode sessions only show a read-only explanation panel.
 - **Hero entry**: the `团队` option on the new-session hero reuses the current blank session, enables the mode, and opens the Team view without creating another session or calling the lead model.
 - **Team sessions sidebar entry**: lists active team sessions (including blank ones hidden by the sidebar), with single/multi-select archiving, two-step confirmation for bulk archive, and an **Archived blank** view that can restore archived blank team sessions (DSH's own Archived view hides blank sessions).
-- **Full message text**: timeline entries, mirror records and shared-context items keep complete user/member text (no per-message truncation). Only the model-facing context (member trigger and `team_read_chat`) is clipped per item/batch (4000 / 16000 characters) to bound token use. Replies that were truncated by older plugin versions (2000 chars + `…`) show an "Open member session for full reply" link; the full original remains in that member's own session.
+- **Full message text**: timeline entries, mirror records, shared-context items, **member trigger context and `team_read_chat` all use full message text** — no per-item or per-batch truncation (only the timeline retains the latest 500 state / 250 wire entries). Replies that were truncated by older plugin versions (2000 chars + `…`) show an "Open member session for full reply" link; the full original remains in that member's own session.
 - Chinese and English UI strings.
 
 ## Requirements
