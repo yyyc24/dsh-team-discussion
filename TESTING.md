@@ -1,0 +1,44 @@
+# Validation summary
+
+Validated on **DSH Desktop 2.0.18 / `@deepseek-ai/dsh` 0.2.1-rc.2** in an isolated `DSH_HOME` (separate profile, Web host + headless Edge, real input events), and installed into a real desktop profile through the DSH plugin manager. Integration test scripts are kept in the development workspace outside this package and are not included here; this file records what was exercised.
+
+## Mode-off compatibility (stock Agent Teams)
+
+| Area | Result |
+|---|---|
+| Mode on/off switch; off restores AI↔AI private messages, member notices, lead reply, `/team` tool removal, no further mirror records | 24/24 |
+| Non-team and mode-off team behavior, built-in `send_message` guard only in group mode | 15/15 |
+| Group chat does not write lead turns/inbox/logs; only plugin mirror records | 10/10 |
+| `team_read_chat` tool available only in group mode and read-only | 4/4 |
+
+## Team discussion mode
+
+| Area | Result |
+|---|---|
+| Sequential order, mute, discussion rounds, queue preemption | 14/14 |
+| Shared context, discussion chains, new messages during a chain | 16/16 |
+| `@` member routing, `@all`, mode-off native `@`, member-only menu | 14/14 (at-lock), 10/10 (mention UI), 5/5 (native `@` reference) |
+| Blank-session hero start (reuse session, no fake prompt, no lead turn) | 10/10 |
+| Sidebar/hero styling and Team tab activation | 9/9 |
+
+## Team sessions panel
+
+| Area | Result |
+|---|---|
+| Archived sessions excluded; auto-refresh; restore | 6/6 |
+| Bulk archive confirmation, single archive, multi-select, archive selected | 16/16 |
+| Archived blank view (list, single restore, restore all, re-archive) | 11/11 |
+
+## Robustness / lifecycle (latest fixes)
+
+| Area | Result |
+|---|---|
+| Team page → Dialogue → close mode while Team view is unmounted → `@member` in Dialogue yields clean native user message; Team tab is not stolen back; host defensively unboxes stale group control messages for team leads | 5/5 |
+| Real profile install via plugin manager: `application: applied`, no warnings; client slots `team-sessions`, `team`, `team-discussion-hero` active and unique; host log no plugin errors | passed |
+| Real profile live disable → enable: both `applied`, no warnings; slots removed/restored; host loaded again; no plugin errors | passed |
+
+## Not covered
+
+- Real-environment end-to-end team-session flow (install/slot/start-stop only; no real sessions were created or modified).
+- Real DSH upgrade changes; multi-window Desktop; system file picker attachments; touch/IME input.
+- Large-scale archived-session scan performance.

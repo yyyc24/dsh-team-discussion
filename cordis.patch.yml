@@ -1,0 +1,6 @@
+# 在内置 Agent Teams 之上新增「团队」标签页与派单能力。
+# Host 半侧提供 teamTimeline 投影、/team 命令、@成员 路由和每成员模型；
+# Client 半侧由 package.json 的 dsh.client 声明加载 ./client。
+- insert:
+    - id: team-discussion
+      name: dsh-team-discussion

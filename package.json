@@ -1,0 +1,75 @@
+{
+  "name": "dsh-team-discussion",
+  "version": "0.1.0",
+  "description": "Adds a team discussion mode and Team tab on top of DSH Agent Teams: shared group chat, member/task panels, UI task assignment, @member routing, per-member models, and archived-session management.",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "author": "yyyc24",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yyyc24/dsh-team-discussion.git"
+  },
+  "homepage": "https://github.com/yyyc24/dsh-team-discussion#readme",
+  "bugs": {
+    "url": "https://github.com/yyyc24/dsh-team-discussion/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-teams",
+    "multi-agent",
+    "team-discussion",
+    "ui"
+  ],
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "screenshots.json",
+    "README.md",
+    "README.zh.md",
+    "TESTING.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-session": ">=0.2.1-rc.2",
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2",
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Team Discussion",
+    "description": "Adds a Team tab to the conversation: follow lead and teammate discussions and task updates, assign tasks, message members, choose a model per member, and address a member directly with @name."
+  }
+}
