@@ -37,6 +37,7 @@ Validated on **DSH Desktop 2.0.18 / `@deepseek-ai/dsh` 0.2.1-rc.2** in an isolat
 | Real profile install via plugin manager: `application: applied`, no warnings; client slots `team-sessions`, `team`, `team-discussion-hero` active and unique; host log no plugin errors | passed |
 | Real profile live disable → enable: both `applied`, no warnings; slots removed/restored; host loaded again; no plugin errors | passed |
 | Long messages: 2564-char user message and 2508-char member reply are complete in timeline projection, mirror records and Team page UI (no ellipsis); only model-facing trigger context/batch stays clipped | 7/7 |
+| Legacy truncated replies: old entries (2000 chars + `…`) show a link to open the member session, where the full reply is stored (verified in the real instance: 3 truncated replies, full originals 2267 / 6601 / 2507 chars) | verified (read-only scan + UI link) |
 
 ## Not covered
 
