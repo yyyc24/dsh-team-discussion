@@ -15,6 +15,7 @@ A team discussion mode and Team tab on top of the built-in **Agent Teams** of [D
 - **Team view tab**: a new `团队` conversation view next to `对话`; unopened mode sessions only show a read-only explanation panel.
 - **Hero entry**: the `团队` option on the new-session hero reuses the current blank session, enables the mode, and opens the Team view without creating another session or calling the lead model.
 - **Team sessions sidebar entry**: lists active team sessions (including blank ones hidden by the sidebar), with single/multi-select archiving, two-step confirmation for bulk archive, and an **Archived blank** view that can restore archived blank team sessions (DSH's own Archived view hides blank sessions).
+- **Full message text**: timeline entries, mirror records and shared-context items keep complete user/member text (no per-message truncation). Only the model-facing context (member trigger and `team_read_chat`) is clipped per item/batch (4000 / 16000 characters) to bound token use.
 - Chinese and English UI strings.
 
 ## Requirements
@@ -49,7 +50,7 @@ See the full Chinese documentation ([README.zh.md](README.zh.md)) for the behavi
   - Client: registers the Team view, hero option, sidebar panel and `/team` command view; adds global `.td-*` styles; patches `conversation.sendSession` and the `@` reference source for team-mode sessions; writes the built-in conversation view preference; activates a `team` conversation target.
 - Mode-off / non-team sessions keep stock behavior in tests. Global effects while loaded: the member-name validation is relaxed for all teams (restored on unload), and the Team tab/hero/sidebar entries are visible.
 - On plugin unload the host restores the patched methods, removes tools/prompts, clears timers/caches; the client restores `sendSession` and `@` sources. A re-apply restores old wrappers first to avoid double wrapping.
-- Known limits: DSH has no session-delete API, so the panel archives rather than deletes; the Archived blank view only lists archived **team-mode** blank sessions (non-team blank sessions remain hidden by DSH); real-environment end-to-end team flows were not exercised here (only isolated test environment); static imports of `@deepseek-ai/dsh-session` and `@deepseek-ai/dsh-tools` make the plugin sensitive to future DSH package changes.
+- Known limits: DSH has no session-delete API, so the panel archives rather than deletes; the Archived blank view only lists archived **team-mode** blank sessions (non-team blank sessions remain hidden by DSH); real-environment end-to-end team flows were not exercised here (only isolated test environment); static imports of `@deepseek-ai/dsh-session` and `@deepseek-ai/dsh-tools` make the plugin sensitive to future DSH package changes; the timeline keeps the latest 500 state / 250 wire entries (per-message text is not truncated); `stateVersion` is 10 (new messages keep full text; messages truncated by older versions are not retroactively restored).
 
 ## Validation
 
