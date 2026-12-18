@@ -44,6 +44,7 @@ Validated on **DSH Desktop 2.0.18 / `@deepseek-ai/dsh` 0.2.1-rc.2** in an isolat
 | Member model change: cold member gets pending `memberModels` → after trigger `modelSelection.next` is the new model and pending is cleared; live member changes immediately; `inherit:true` uses the lead's current (or default) model; lead unchanged; bad member/model rejected | 6/6 |
 | Edge UI: member row "Model" button opens the form pre-filled with current provider/model/effort; selecting another model and submitting updates the member row and shows the success notice | passed (headless Edge) |
 | Member-session Team tab routing: after opening a member session, "Chat" tab is selected (single chat); switching to the member's "Team" tab shows the parent team plus `hint.memberSession`; input there becomes a team user entry (`targetName=团队`, `targetId=lead`), not a direct member message; member session has no direct user message for it | passed (headless Edge) |
+| @ mention menu: lead Team tab lists members only; after opening a member session "Chat" is selected; member Team tab shows parent team, banner, and its @ menu lists parent members without native references; adding a new member while that tab is open refreshes the @ menu to include it | 5/5 |
 
 ## Not covered
 
