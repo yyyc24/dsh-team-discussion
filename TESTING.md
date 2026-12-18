@@ -39,6 +39,8 @@ Validated on **DSH Desktop 2.0.18 / `@deepseek-ai/dsh` 0.2.1-rc.2** in an isolat
 | Long messages: 2564-char user message and 2508-char member reply are complete in timeline projection, mirror records and Team page UI (no ellipsis) | 7/7 |
 | Full model context: member trigger carries a 5012-char message in full (trigger 5134 chars); a 16264-char batch (5012 + 11252) is delivered in full (trigger 16390 chars, both start/end markers); `team_read_chat` uses full text | 2/2 |
 | Legacy truncated replies: old entries (2000 chars + `…`) show a link to open the member session, where the full reply is stored (verified in the real instance: 3 truncated replies, full originals 2267 / 6601 / 2507 chars) | verified (read-only scan + UI link) |
+| Member-session direct user message: timeline `user → member` entry + lead `member-user:` mirror; target's next trigger excludes its own direct prompt (seen advanced), other member's trigger includes it; task reply carries `task`/`taskId` and appears as `name (task): ...` in shared context; a non-task reply is untagged | 8/8 |
+| Real main-instance backfill: 3 old truncated replies replaced with full 2267/6601/2507-char texts; seq 100 old task reply tagged `task:true, taskId:task-1`; v11 projection of the modified copy verified (lengths, no ellipsis, task tag, 116 events, seq order unchanged) | passed (backup + copy validation) |
 
 ## Not covered
 
