@@ -43,6 +43,7 @@ Validated on **DSH Desktop 2.0.18 / `@deepseek-ai/dsh` 0.2.1-rc.2** in an isolat
 | Real main-instance backfill: 3 old truncated replies replaced with full 2267/6601/2507-char texts; seq 100 old task reply tagged `task:true, taskId:task-1`; v11 projection of the modified copy verified (lengths, no ellipsis, task tag, 116 events, seq order unchanged) | passed (backup + copy validation) |
 | Member model change: cold member gets pending `memberModels` → after trigger `modelSelection.next` is the new model and pending is cleared; live member changes immediately; `inherit:true` uses the lead's current (or default) model; lead unchanged; bad member/model rejected | 6/6 |
 | Edge UI: member row "Model" button opens the form pre-filled with current provider/model/effort; selecting another model and submitting updates the member row and shows the success notice | passed (headless Edge) |
+| Member-session Team tab routing: after opening a member session, "Chat" tab is selected (single chat); switching to the member's "Team" tab shows the parent team plus `hint.memberSession`; input there becomes a team user entry (`targetName=团队`, `targetId=lead`), not a direct member message; member session has no direct user message for it | passed (headless Edge) |
 
 ## Not covered
 

@@ -18,6 +18,7 @@ A team discussion mode and Team tab on top of the built-in **Agent Teams** of [D
 - **Full message text**: timeline entries, mirror records, shared-context items, **member trigger context and `team_read_chat` all use full message text** — no per-item or per-batch truncation (only the timeline retains the latest 500 state / 250 wire entries). Replies that were truncated by older plugin versions (2000 chars + `…`) show an "Open member session for full reply" link; the full original remains in that member's own session.
 - **Direct member-session messages**: a user message typed in a member's own session is recorded as "user → that member" in the team timeline and shared context (it does not broadcast or trigger others; only that member's read cursor advances), so the timeline no longer shows replies without their prompts.
 - **Task replies are tagged**: a member's closing reply to a task assignment carries `task`/`taskId` (shown as a "task" chip and as `member (task): ...` in member-trigger context) and still enters the shared context.
+- **Member-session view routing**: clicking a member's "Session" opens that member's Chat view (single chat; its prompts/replies are still mirrored into the team timeline). If you select the Team tab inside a member session, it shows the parent team with a banner and its input goes to the **team group chat** (parent lead), never to that member; the member's own Chat tab input goes only to the member.
 - Chinese and English UI strings.
 
 ## Requirements
