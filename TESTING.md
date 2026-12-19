@@ -45,6 +45,9 @@ Validated on **DSH Desktop 2.0.18 / `@deepseek-ai/dsh` 0.2.1-rc.2** in an isolat
 | Edge UI: member row "Model" button opens the form pre-filled with current provider/model/effort; selecting another model and submitting updates the member row and shows the success notice | passed (headless Edge) |
 | Member-session Team tab routing: after opening a member session, "Chat" tab is selected (single chat); switching to the member's "Team" tab shows the parent team plus `hint.memberSession`; input there becomes a team user entry (`targetName=团队`, `targetId=lead`), not a direct member message; member session has no direct user message for it | passed (headless Edge) |
 | Member model persistence: spawn-selected model and setModel-changed model both stay on all subsequent member triggers (including across member-agent recreation); `memberModels` mapping is not cleared | 8/8 |
+| Task deletion: pending/unassigned and assigned tasks disappear from the task board after `deleteTask`; timeline records status `deleted` with "已删除"; deleting again or a missing task returns an error; other tasks stay | 8/8 |
+| Member responsibility edit: spawn writes the role mapping; wire exposes merged defaults+override; setDescription updates it; a triggered member's reply repeats the new role marker (proves it reached the system prompt); empty/too-long/multiline/missing-member inputs error; invalid edits keep the previous mapping | 10/10 |
+| Edge UI: role shown in the member row; "Role" form prefilled; save updates the row and closes the panel; task delete uses two-step confirm, card disappears, timeline shows "已删除" | 5/5 |
 | @ mention menu: lead Team tab lists members only; after opening a member session "Chat" is selected; member Team tab shows parent team, banner, and its @ menu lists parent members without native references; adding a new member while that tab is open refreshes the @ menu to include it | 5/5 |
 
 ## Not covered
