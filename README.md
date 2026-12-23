@@ -34,6 +34,9 @@ A team discussion mode and Team tab on top of the built-in **Agent Teams** of [D
 
 The plugin is a normal DSH bundle (`dsh.bundle` + `dsh.client` in `package.json`, `cordis.patch.yml` in the package root).
 
+- From npm (published package):
+  - CLI: `dsh plugin --profile <profile> add dsh-team-discussion`
+  - DSH plugin manager: **Plugins → Add plugin** with `dsh-team-discussion`, or `plugin_manager` with the package name.
 - From this repository (source):
   - DSH plugin manager: **Plugins → Add plugin**, or `plugin_manager` with the package directory.
   - CLI: `dsh plugin --profile <profile> add github:yyyc24/dsh-team-discussion` (the repository must be reachable and its dependencies resolvable by the host; GitHub source install is untested on the author's side).

@@ -125,6 +125,16 @@ English overview: [README.md](README.md) · Repository: <https://github.com/yyyc
 
 ## 安装（由维护者决定装在哪个 profile）
 
+### 从 npm 安装（发布版）
+
+```powershell
+dsh plugin --profile <profile> add dsh-team-discussion
+```
+
+也可以在 DSH Desktop 的 **Plugins → Add plugin** 里填 `dsh-team-discussion`。
+
+### 从源码 / 本地目录安装（开发）
+
 ```powershell
 # 测试 profile（隔离 DSH_HOME）
 node "C:\AI\项目\DSH多agent协作\测试环境\dsh-cli.mjs" plugin --profile teamtest add "C:\AI\项目\DSH多agent协作\插件"
